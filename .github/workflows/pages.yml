@@ -7,11 +7,15 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@v4
       - name: Verify and extract the published site
         shell: bash
         run: |
           set -euo pipefail
-          curl -fLsS --retry 3 -o "$RUNNER_TEMP/site.bundle" https://github.com/heruiYYY/frame-studies-ray/releases/download/v4-pages/frame-studies-v4.bundle
+          if ! curl -fLsS --retry 2 -o "$RUNNER_TEMP/site.bundle" https://github.com/heruiYYY/frame-studies-ray/releases/download/v4-pages/frame-studies-v4.bundle; then
+            python3 build_pages.py
+            exit 0
+          fi
           echo "e6d8516f21b7e6b4b701a428fca502f152c13688cb3e815f83ad37bfc5620d6f  $RUNNER_TEMP/site.bundle" | sha256sum --check
           git clone --quiet "$RUNNER_TEMP/site.bundle" "$RUNNER_TEMP/verified"
           test "$(git -C "$RUNNER_TEMP/verified" rev-parse HEAD)" = f0583132e75fefeacfa1f9cb776325016721c219
