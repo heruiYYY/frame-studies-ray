@@ -17,7 +17,7 @@ jobs:
             exit 0
           fi
           echo "e6d8516f21b7e6b4b701a428fca502f152c13688cb3e815f83ad37bfc5620d6f  $RUNNER_TEMP/site.bundle" | sha256sum --check
-          git clone --quiet "$RUNNER_TEMP/site.bundle" "$RUNNER_TEMP/verified"
+          git clone --branch main --quiet "$RUNNER_TEMP/site.bundle" "$RUNNER_TEMP/verified"
           test "$(git -C "$RUNNER_TEMP/verified" rev-parse HEAD)" = f0583132e75fefeacfa1f9cb776325016721c219
           mkdir site
           git -C "$RUNNER_TEMP/verified" archive HEAD | tar -x -C site
